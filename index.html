@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cdj{flex:1;min-height:0;width:100%;grid-template-rows:minmax(0,1fr) auto;gap:14px}
 .screen{min-height:0}.list{max-height:none}.info{overflow:auto;gap:min(12px,1.2vh)}.wave{height:min(70px,7vh)}.art{width:min(96px,11vh);height:min(96px,11vh)}.info .row .lbl{margin-top:0}
 .jog{width:min(30vw,24vh)}.round{width:min(84px,10vh);height:min(84px,10vh);font-size:15px}.knob{width:min(72px,8vh);height:min(72px,8vh)}
-.phone{flex:0 1 auto;min-height:0;display:flex;width:100%}.phone .scr{flex:1;overflow:auto;gap:min(12px,1.4vh);padding-block:min(26px,3vh)}
+.phone{flex:0 1 auto;min-height:0;display:flex;width:100%}.phone .scr{flex:1;overflow:auto;scrollbar-width:none;gap:min(12px,1.4vh);padding-block:min(26px,3vh)}
 .phone .scr>svg{width:min(120px,13vh);height:min(120px,13vh);flex:none}.apps i{width:min(62px,7vh);height:min(62px,7vh)}
 }
 @media(min-width:761px) and (max-height:820px){.info .row .lbl{display:none}.info{padding:12px}.pp{margin-top:6px}#p-decks .note{display:none}.jog{width:min(30vw,22vh)}.info h2{font-size:26px}.info .btn{min-height:40px;padding-block:6px}}
@@ -150,6 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* contact */
 #p-contact{background:#8fa3ad}
 .phone{max-width:380px;margin:0 auto;background:#1b1b1e;padding:14px;border-radius:46px 50px 44px 48px;border:5px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.phone .scr::-webkit-scrollbar{display:none}
 .phone .scr{background:#fdf7e8;color:var(--ink);border-radius:34px;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .notch{width:90px;height:18px;background:#1b1b1e;border-radius:0 0 14px 14px;margin:-26px auto 4px}
 .phone h2{margin:0;font-size:30px;line-height:1}
