@@ -172,10 +172,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lasers{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1.6;transform:translateY(-50%);pointer-events:none;overflow:hidden;transition:opacity .4s}/* same box the slice-fitted scene uses */
 .stage .lasers svg{position:absolute;inset:0;overflow:visible;will-change:transform,opacity}
 .stage svg.front{pointer-events:none}.stage svg.front>g{pointer-events:visiblePainted}/* clicks fall through empty areas to the merch stand behind */
-.lz{animation:sweep 7s ease-in-out infinite,flick 4.2s steps(1) infinite}
-.la{--a:-34deg;--b:30deg;transform-origin:27.81% 14.0%}.lb{--a:34deg;--b:-30deg;transform-origin:72.19% 14.0%}.lc{--a:-14deg;--b:14deg;transform-origin:50% 14.0%;animation-duration:3.6s,2.8s}
+.lz{animation:sweep 7s ease-in-out infinite}
+.la{--a:-34deg;--b:30deg;transform-origin:27.81% 14.0%}.lb{--a:34deg;--b:-30deg;transform-origin:72.19% 14.0%}.lc{--a:-14deg;--b:14deg;transform-origin:50% 14.0%;animation-duration:3.6s}
 @keyframes sweep{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
-@keyframes flick{0%,100%{opacity:1}38%{opacity:0}44%{opacity:1}70%{opacity:.35}74%{opacity:1}}
 .home-hidden .lasers{opacity:0}.home-hidden .lz{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.lz{transform:rotate(0)}}
 
