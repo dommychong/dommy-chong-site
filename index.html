@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* merch */
 #p-merch{background:#8a5a36;background-image:repeating-linear-gradient(0deg,transparent 0 118px,#141414 118px 124px),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 3px,transparent 3px 17px,rgba(255,255,255,.06) 17px 19px,transparent 19px 31px)}
-.soon{max-width:560px;margin:40px auto 0;background:var(--paper);color:var(--ink);padding:24px;transform:rotate(-1.5deg)}
+.soon{max-width:560px;margin:16px auto 0;background:var(--paper);color:var(--ink);padding:24px;transform:rotate(-1.5deg)}
 .soon h2{margin:0 0 6px;font-size:clamp(30px,5vw,44px);line-height:1.05}
 
 /* poster */
@@ -144,6 +144,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .apps i{width:62px;height:62px;border:4px solid var(--ink);border-radius:18px 20px 16px 22px;display:grid;place-items:center;font:800 24px var(--hand);font-style:normal;color:#fff;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
 .apps a:hover i{transform:rotate(-6deg) scale(1.1)}
 .small{font-size:13px;opacity:.75;margin:0}
+.join{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;margin:10px 0}
+.join label{font-weight:600}
+.jr{display:flex;gap:8px;flex-wrap:wrap}
+.join input[type=email]{flex:1 1 170px;min-height:44px;font:16px var(--hand);border:3px solid var(--ink);border-radius:12px 16px 10px 14px;padding:6px 12px;background:#fff;color:var(--ink)}
+.join .btn{background:var(--sun)}.join .btn:hover{background:#ffd54f}
+.join .small{opacity:.8}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.poster .join{font-family:var(--hand);color:#ffb39e}.poster .join label{color:#ff5a2e}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -315,7 +324,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- ============ MERCH ============ -->
 <section class="page" id="p-merch" aria-label="Merch">
  <div class="bar"><button class="back">← back to the gig</button><h1>The merch table</h1></div>
- <div class="soon chunky"><h2>Merch coming soon</h2><p>Nothing on the table yet. Tees, stickers and more are on the way.</p><div class="row"><a class="btn" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">Follow on TikTok</a></div></div>
+ <div class="soon chunky"><h2>Merch coming soon</h2><p>Nothing on the table yet. Tees, stickers and more are on the way.</p><div class="joinbox"></div><div class="row"><a class="btn" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">Follow on TikTok</a></div></div>
 </section>
 
 <!-- ============ GIGS ============ -->
@@ -324,7 +333,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="poster"><span class="tape a"></span><span class="tape b"></span>
   <div class="when">DOMMY CHONG · LIVE</div>
   <div class="vert"><span>DOMMY</span><span>CHONG</span></div>
-  <div class="dates"><div class="tba">DATES<br>TO BE<br>ANNOUNCED</div><p class="v">New shows land on Instagram and TikTok first.</p><div class="row"><a class="tix" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Instagram</a><a class="tix" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">TikTok</a></div></div>
+  <div class="dates"><div class="tba">DATES<br>TO BE<br>ANNOUNCED</div><p class="v">New shows land here first. Join the list, or follow along.</p><div class="joinbox"></div><div class="row"><a class="tix" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Instagram</a><a class="tix" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">TikTok</a></div></div>
   <div class="foot"><span>DNB · JUNGLE · HOUSE · FUTURE BASS</span><span>ALL NIGHT LONG</span></div>
  </div>
 </section>
@@ -488,6 +497,22 @@ pick(0);
 
 /* ================= GIGS ================= */
 
+/* ================= FAN SIGN-UP (Brevo form, email only, double opt-in) ================= */
+const BREVO='https://bd8b4d13.sibforms.com/serve/MUIFAHN3o_x8RfRN89S6DDzIojNvIiKZs07grtEDq-ok5EWNRnFAqkaRG46DUrcq0wkqODmmEsNfJDNvPoTSbVgWi6Xyjw8AqwMSXkW-l4qvj_FTGL38m2z0GdMTy4VuJ5-ppAUHhjTrwQSgWppG7MFXpZC5FSBE4DIBSY3i1mX-254M0F62lfYIun2RfNeRGf8_XVS89HMUw4819g==';
+$$('.joinbox').forEach((box,i)=>{
+ box.innerHTML=`<form class="join" novalidate><label for="je${i}">Get gig and release news by email</label><div class="jr"><input id="je${i}" name="EMAIL" type="email" required autocomplete="email" placeholder="you@email.com"><input class="hp" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="locale" value="en"><button class="btn">Keep me posted</button></div><p class="small">You'll get an email to confirm. Unsubscribe any time.</p></form>`;
+ const f=box.firstChild,inp=f.querySelector('input[type=email]');
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!inp.checkValidity()||!inp.value.trim()){toast('That email doesn\'t look right');inp.focus();return}
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
+  try{
+   // no-cors: Brevo doesn't send CORS headers, so the reply can't be read; a network failure still throws
+   await fetch(BREVO,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
+   f.innerHTML='<p style="margin:0;font-weight:600">Nearly there! Check your inbox and click the link to confirm.</p>';
+  }catch(err){b.disabled=false;b.textContent='Keep me posted';toast('Couldn\'t reach the sign-up service, try again')}
+ });
+});
 /* ================= CONTACT ================= */
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('dommychong1@gmail.com');toast('Email copied')}catch(e){toast('Copy blocked: the address is dommychong1@gmail.com')}};
 const apps=[['Instagram','#e0569b','IG','https://www.instagram.com/dommychong__/'],['TikTok','#141414','TT','https://www.tiktok.com/@dommychong'],['Spotify','#1f9e52','Sp',LINKS.sp],['SoundCloud','#ff6a1a','SC',LINKS.sc],['Apple Music','#e0364f','AM',LINKS.am],['Bandcamp','#2fb3a6','BC',LINKS.bc]];
