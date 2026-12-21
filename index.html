@@ -186,6 +186,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home-hidden .lasers{opacity:0}.home-hidden .lz{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.lz{transform:rotate(0)}}
 
+/* ===== phones held upright: recompose the stage so it all fits, no sideways scrolling ===== */
+@media (max-aspect-ratio:3/4){
+ :root{--sh:111.12vw;--st:max(64px,calc((100svh - var(--sh) - 190px)/2))}
+ .view{overflow:hidden}
+ .stage{width:100vw;height:var(--sh);margin-top:var(--st)}
+ .stage>svg,.lasers{top:0;height:100%}
+ .sw{display:none}
+ #merch,.lab[data-for=merch]{translate:130px 0}#poster,.lab[data-for=poster]{translate:-250px 0}.poleL{translate:150px 0}.poleR{translate:-200px 0}.lab[data-for=decks]{translate:200px 0}#phone,.lab[data-for=phone]{translate:-170px 0}
+ .booth-name{font-size:62px}.booth-name text:first-child{translate:50px 0}.booth-name text:last-child{translate:-60px 0}
+ .la{transform-origin:10.56% 14%}.lb{transform-origin:89.44% 14%}
+ .jump{top:calc(var(--st) + var(--sh) + 14px);bottom:auto;left:14px;right:14px;transform:none;width:auto;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;padding:0}
+ .jump a{display:flex;align-items:center;justify-content:center;min-height:min(80px,calc((100svh - var(--st) - var(--sh) - 50px)/2));padding:8px;color:var(--ink);font:800 22px var(--hand);border:3px solid var(--ink);border-radius:16px 20px 14px 18px;box-shadow:3px 4px 0 var(--ink);background:var(--sun)}
+ .jump a:nth-child(2){background:#d8401c;color:#fff;rotate:1deg}.jump a:nth-child(3){background:#ff5a2e;color:var(--ink);rotate:-1deg}.jump a:nth-child(4){background:#59d8f0}
+ .jump a:hover{background:var(--sun);color:var(--ink)}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -249,12 +265,12 @@ button{font:inherit;color:inherit;cursor:pointer}
  <g fill="#8b88a0" stroke-width="3"><rect x="325" y="52" width="10" height="10"/><rect x="555" y="52" width="10" height="10"/><rect x="1035" y="52" width="10" height="10"/><rect x="1265" y="52" width="10" height="10"/></g>
  <g><rect x="440" y="50" width="10" height="12" fill="#8b88a0" stroke-width="3"/><rect x="419" y="58" width="52" height="30" rx="6" fill="#2b2a33" stroke-width="5"/><circle cx="459" cy="70" r="3" fill="#ff4fd8" stroke="none"/><ellipse cx="445" cy="90" rx="13" ry="5" fill="#ff4fd8" stroke-width="3"/><rect x="795" y="50" width="10" height="12" fill="#8b88a0" stroke-width="3"/><rect x="774" y="58" width="52" height="30" rx="6" fill="#2b2a33" stroke-width="5"/><circle cx="814" cy="70" r="3" fill="#6dff7a" stroke="none"/><ellipse cx="800" cy="90" rx="13" ry="5" fill="#6dff7a" stroke-width="3"/><rect x="1150" y="50" width="10" height="12" fill="#8b88a0" stroke-width="3"/><rect x="1129" y="58" width="52" height="30" rx="6" fill="#2b2a33" stroke-width="5"/><circle cx="1169" cy="70" r="3" fill="#59d8f0" stroke="none"/><ellipse cx="1155" cy="90" rx="13" ry="5" fill="#59d8f0" stroke-width="3"/></g>
  </g>
- <rect x="215" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
- <path d="M219 60 L245 100 L219 140 L245 180 L219 220 L245 260 L219 300 L245 340 L219 380 L245 420 L219 460 L245 500 L219 540 L245 580 L219 620 L245 660" fill="none" stroke="#8b88a0" stroke-width="4"/>
+ <g class="poleL"> <rect x="215" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
+ <path d="M219 60 L245 100 L219 140 L245 180 L219 220 L245 260 L219 300 L245 340 L219 380 L245 420 L219 460 L245 500 L219 540 L245 580 L219 620 L245 660" fill="none" stroke="#8b88a0" stroke-width="4"/></g>
 
  <!-- right rig pole (mirrors the left one) -->
- <rect x="1351" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
- <path d="M1381 60 L1355 100 L1381 140 L1355 180 L1381 220 L1355 260 L1381 300 L1355 340 L1381 380 L1355 420 L1381 460 L1355 500 L1381 540 L1355 580 L1381 620 L1355 660" fill="none" stroke="#8b88a0" stroke-width="4"/>
+ <g class="poleR"> <rect x="1351" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
+ <path d="M1381 60 L1355 100 L1381 140 L1355 180 L1381 220 L1355 260 L1381 300 L1355 340 L1381 380 L1355 420 L1381 460 L1355 500 L1381 540 L1355 580 L1381 620 L1355 660" fill="none" stroke="#8b88a0" stroke-width="4"/></g>
 
  <!-- POSTER -->
  <g class="hot" id="poster" tabindex="0" role="link" aria-label="Gig poster: see upcoming shows" data-go="gigs">
@@ -284,7 +300,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <!-- booth -->
  <path d="M250 700 L1350 700 L1385 1040 L215 1040Z" fill="#1e1d22" stroke-width="6"/>
  <path d="M270 640 L1330 640 L1352 706 L248 706Z" fill="#5a5862" stroke-width="6"/>
- <g font-family="Shantell Sans" font-weight="800" font-size="92" fill="#fdbf12" stroke="#141414" stroke-width="6" paint-order="stroke" text-anchor="middle"><text x="440" y="975" transform="rotate(-4 440 950)">DOMMY</text><text x="1170" y="975" transform="rotate(3 1170 950)">CHONG</text></g>
+ <g class="booth-name" font-family="Shantell Sans" font-weight="800" font-size="92" fill="#fdbf12" stroke="#141414" stroke-width="6" paint-order="stroke" text-anchor="middle"><text x="440" y="975" transform="rotate(-4 440 950)">DOMMY</text><text x="1170" y="975" transform="rotate(3 1170 950)">CHONG</text></g>
 
  <!-- DECKS -->
  <g class="hot" id="decks" tabindex="0" role="link" aria-label="DJ decks: browse and play my music" data-go="decks">
@@ -427,6 +443,8 @@ startBoil();
 
 /* centre the scene on narrow screens */
 const view=$('#view'),stage=$('#stage');
+const upright=matchMedia('(max-aspect-ratio: 3/4)');
+const frame=()=>$$('#stage svg').forEach(v=>v.setAttribute('viewBox',upright.matches?'350 0 900 1000':'0 0 1600 1000'));frame();upright.addEventListener('change',frame);
 const centre=()=>view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;centre();addEventListener('resize',centre);
 
 /* hover links labels */
