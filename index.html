@@ -166,6 +166,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}/* no off-screen offset: inside the rotated poster it made the page scroll */
 .poster .join{font-family:var(--hand);color:#ffb39e}.poster .join label{color:#ff5a2e}
 
+/* lasers: own layer outside the wobble filter so moving them doesn't re-filter the scene */
+.stage svg.front{position:absolute;inset:0}
+.lasers{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1.6;transform:translateY(-50%);pointer-events:none;overflow:hidden;transition:opacity .4s}/* same box the slice-fitted scene uses */
+.stage .lasers svg{position:absolute;inset:0;overflow:visible;will-change:transform,opacity}
+.stage svg.front{pointer-events:none}.stage svg.front>g{pointer-events:visiblePainted}/* clicks fall through empty areas to the merch stand behind */
+.lz{animation:sweep 7s ease-in-out infinite,flick 4.2s steps(1) infinite}
+.la{--a:-34deg;--b:30deg;transform-origin:27.81% 7.2%}.lb{--a:34deg;--b:-30deg;transform-origin:72.19% 7.2%}.lc{--a:-14deg;--b:14deg;transform-origin:50% 7.2%;animation-duration:3.6s,2.8s}
+@keyframes sweep{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(var(--b))}}
+@keyframes flick{0%,100%{opacity:1}38%{opacity:0}44%{opacity:1}70%{opacity:.35}74%{opacity:1}}
+.home-hidden .lasers{opacity:0}.home-hidden .lz{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lz{transform:rotate(0)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -209,6 +221,11 @@ button{font:inherit;color:inherit;cursor:pointer}
  </g></g>
 
  <g id="crowd"></g>
+</g>
+</svg>
+<div class="lasers" aria-hidden="true"><svg class="lz la" viewBox="0 0 1600 1000" stroke-linecap="round"><g stroke="#ff4fd8" stroke-width="22" opacity=".2"><line x1="445" y1="72" x2="269" y2="687"/><line x1="445" y1="72" x2="445" y2="712"/><line x1="445" y1="72" x2="621" y2="687"/></g><g stroke="#141414" stroke-width="10" opacity=".85"><line x1="445" y1="72" x2="269" y2="687"/><line x1="445" y1="72" x2="445" y2="712"/><line x1="445" y1="72" x2="621" y2="687"/></g><g stroke="#ff4fd8" stroke-width="5"><line x1="445" y1="72" x2="269" y2="687"/><line x1="445" y1="72" x2="445" y2="712"/><line x1="445" y1="72" x2="621" y2="687"/></g></svg><svg class="lz lc" viewBox="0 0 1600 1000" stroke-linecap="round"><g stroke="#6dff7a" stroke-width="22" opacity=".2"><line x1="800" y1="72" x2="564" y2="602"/><line x1="800" y1="72" x2="679" y2="639"/><line x1="800" y1="72" x2="800" y2="652"/><line x1="800" y1="72" x2="921" y2="639"/><line x1="800" y1="72" x2="1036" y2="602"/></g><g stroke="#141414" stroke-width="10" opacity=".85"><line x1="800" y1="72" x2="564" y2="602"/><line x1="800" y1="72" x2="679" y2="639"/><line x1="800" y1="72" x2="800" y2="652"/><line x1="800" y1="72" x2="921" y2="639"/><line x1="800" y1="72" x2="1036" y2="602"/></g><g stroke="#6dff7a" stroke-width="5"><line x1="800" y1="72" x2="564" y2="602"/><line x1="800" y1="72" x2="679" y2="639"/><line x1="800" y1="72" x2="800" y2="652"/><line x1="800" y1="72" x2="921" y2="639"/><line x1="800" y1="72" x2="1036" y2="602"/></g></svg><svg class="lz lb" viewBox="0 0 1600 1000" stroke-linecap="round"><g stroke="#59d8f0" stroke-width="22" opacity=".2"><line x1="1155" y1="72" x2="979" y2="687"/><line x1="1155" y1="72" x2="1155" y2="712"/><line x1="1155" y1="72" x2="1331" y2="687"/></g><g stroke="#141414" stroke-width="10" opacity=".85"><line x1="1155" y1="72" x2="979" y2="687"/><line x1="1155" y1="72" x2="1155" y2="712"/><line x1="1155" y1="72" x2="1331" y2="687"/></g><g stroke="#59d8f0" stroke-width="5"><line x1="1155" y1="72" x2="979" y2="687"/><line x1="1155" y1="72" x2="1155" y2="712"/><line x1="1155" y1="72" x2="1331" y2="687"/></g></svg></div>
+<svg class="front" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<g filter="url(#wob)" stroke="#141414" stroke-linejoin="round" stroke-linecap="round">
 
  <!-- light beams -->
  <g fill="#ffe27a" opacity=".16" stroke="none" style="mix-blend-mode:screen">
@@ -218,6 +235,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <!-- truss -->
  <rect x="-20" y="-10" width="1640" height="74" fill="#45434f" stroke-width="6"/>
  <path d="M0 6 L40 56 L80 6 L120 56 L160 6 L200 56 L240 6 L280 56 L320 6 L360 56 L400 6 L440 56 L480 6 L520 56 L560 6 L600 56 L640 6 L680 56 L720 6 L760 56 L800 6 L840 56 L880 6 L920 56 L960 6 L1000 56 L1040 6 L1080 56 L1120 6 L1160 56 L1200 6 L1240 56 L1280 6 L1320 56 L1360 6 L1400 56 L1440 6 L1480 56 L1520 6 L1560 56 L1600 6" fill="none" stroke="#8b88a0" stroke-width="5"/>
+ <g fill="#2b2a33" stroke-width="5"><rect x="425" y="54" width="40" height="22" rx="5"/><rect x="780" y="54" width="40" height="22" rx="5"/><rect x="1135" y="54" width="40" height="22" rx="5"/></g>
  <g fill="#2b2a33" stroke-width="5"><rect x="305" y="60" width="50" height="40" rx="8"/><rect x="535" y="60" width="50" height="40" rx="8"/><rect x="1015" y="60" width="50" height="40" rx="8"/><rect x="1245" y="60" width="50" height="40" rx="8"/></g>
  <g fill="#fdbf12" stroke-width="4"><ellipse cx="330" cy="102" rx="20" ry="8"/><ellipse cx="560" cy="102" rx="20" ry="8"/><ellipse cx="1040" cy="102" rx="20" ry="8"/><ellipse cx="1270" cy="102" rx="20" ry="8"/></g>
  <rect x="215" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
