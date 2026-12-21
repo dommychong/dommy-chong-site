@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-aspect-ratio:3/4){
  :root{--sh:111.12vw;--st:max(64px,calc((100svh - var(--sh) - 190px)/2))}
  .view{overflow:hidden}
- .stage{width:100vw;height:var(--sh);margin-top:var(--st)}
+ .stage{width:100vw;height:var(--sh);margin-top:var(--st);will-change:auto}
  .stage>svg,.lasers{top:0;height:100%}
  .sw{display:none}
  #merch,.lab[data-for=merch]{translate:130px 0}#poster,.lab[data-for=poster]{translate:-250px 0}.poleL{translate:150px 0}.poleR{translate:-200px 0}.lab[data-for=decks]{translate:200px 0}#phone,.lab[data-for=phone]{translate:-170px 0}
@@ -462,7 +462,7 @@ let current=null;
 function zoomTo(name,instant){
  const t=$('#'+target[name]).getBoundingClientRect(),s0=stage.getBoundingClientRect();
  const vw=innerWidth,vh=innerHeight,cx=t.left+t.width/2,cy=t.top+t.height/2;
- const s=Math.min(8,Math.sqrt(vw/t.width*vh/t.height)*1.15);
+ const s=Math.min(vw<760?4:8,Math.sqrt(vw/t.width*vh/t.height)*1.15);
  if(instant)stage.style.transition='none';
  stage.style.transformOrigin=`${cx-s0.left}px ${cy-s0.top}px`;
  stage.style.transform=`translate(${vw/2-cx}px,${vh/2-cy}px) scale(${s})`;
@@ -482,7 +482,7 @@ function home(){
  if(!current)return;const was=current;current=null;stopPreview();
  $$('.page.open').forEach(p=>p.classList.remove('open'));
  stage.style.transform='';stage.classList.remove('zoomed','into-decks');document.body.classList.remove('home-hidden');startBoil();
- setTimeout(()=>$('#'+(was==='decks'?'decks':target[was])).focus({preventScroll:true}),reduce?0:900);
+ setTimeout(()=>{if(current)return;$$('#stage>svg').forEach(v=>{v.style.display='none';v.offsetWidth;v.style.display=''});$('#'+(was==='decks'?'decks':target[was])).focus({preventScroll:true})},reduce?0:1050); // iOS Safari can drop the scene's tiles after a big zoom: redraw it
 }
 $$('.back').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);home()}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
