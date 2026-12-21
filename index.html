@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dommy Chong</title>
+<meta name="claude:search" content="A hand-drawn, cartoon website for an electronic music producer and DJ. The home page is an illustrated night gig seen from behind the DJ; clicking the decks, merch stand, gig poster or phone zooms the camera into a page for music, merch, show dates or contact. Naive, paper-textured illustration style with thick wobbly outlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#141414;--sun:#fdbf12;--tee:#d8401c;--sky:#2a1f7a;--paper:#efe6d2;--hand:'Shantell Sans','Comic Sans MS',cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--sky);color:#fff;font:17px/1.5 var(--hand);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px dashed var(--sun);outline-offset:4px}
+
+/* ---------- the gig (home) ---------- */
+.view{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.stage{position:relative;height:100svh;width:max(100vw,160svh);transition:transform 1s cubic-bezier(.6,0,.3,1);will-change:transform}
+.stage svg{display:block;width:100%;height:100%}
+#dj{transition:opacity .6s}.into-decks #dj{opacity:0}
+.hot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.hot:hover,.hot:focus-visible,.hot.on{transform:scale(1.09)}
+.hot:focus-visible{outline:none}
+.hot:focus-visible>*:first-child{stroke:var(--sun)}
+.lab{transition:opacity .4s}
+.lab text{font:800 40px var(--hand);fill:#fff;stroke:var(--ink);stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
+.lab path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.lab path.sh{stroke:var(--ink);stroke-width:12}
+.lab.on text{fill:var(--sun)}.lab.on path:not(.sh){stroke:var(--sun)}
+.zoomed .lab{opacity:0}
+.brand{position:fixed;left:16px;top:12px;display:flex;align-items:center;gap:10px;z-index:5;pointer-events:none;text-shadow:0 2px 0 var(--ink)}
+.brand img{width:68px}
+.brand b{font-size:clamp(22px,3vw,34px);line-height:1}
+.brand small{display:block;font-size:14px;opacity:.85}
+.jump{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--ink);border-radius:30px;padding:6px 10px;font-size:15px}
+.jump a{color:#fff;text-decoration:none;padding:12px;border-radius:20px;line-height:20px}
+.jump a:hover{background:var(--sun);color:var(--ink)}
+.sw{display:block}@media(min-aspect-ratio:3/2){.sw{display:none}}
+.home-hidden .jump,.home-hidden .brand{opacity:0;pointer-events:none}
+
+/* paper grain over everything */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.55;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fibre{position:fixed;inset:0;pointer-events:none;z-index:49;opacity:.18;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .45 0 0 0 1.2 -.3'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E")}
+
+/* ---------- inner pages ---------- */
+.page{position:fixed;inset:0;z-index:10;overflow:auto;opacity:0;visibility:hidden;transform:scale(.92);transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.3,1.2),visibility 0s .6s;padding:16px 16px 90px}
+.page.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.bar{max-width:1180px;margin:0 auto 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.bar h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800}
+.bar .note{margin:0;font-size:14px;opacity:.8;flex-basis:100%}
+.back{background:var(--sun);color:var(--ink);border:4px solid var(--ink);border-radius:18px 22px 16px 24px;padding:8px 16px;font-weight:800;box-shadow:4px 5px 0 var(--ink);min-height:44px}
+.back:hover{transform:rotate(-2deg)}
+.chunky{border:4px solid var(--ink);border-radius:16px 20px 14px 22px;box-shadow:5px 6px 0 var(--ink)}
+.btn{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px 18px 12px 16px;padding:8px 14px;font-weight:600;min-height:44px;box-shadow:3px 4px 0 var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--sun)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:60;background:var(--sun);color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:10px 18px;font-weight:600;transition:transform .35s cubic-bezier(.3,1.6,.5,1);max-width:90vw}
+.toast.show{visibility:visible;transform:translate(-50%,0)}
+
+/* decks */
+#p-decks{background:#3b3340}
+.cdj{max-width:1180px;margin:0 auto;background:#26252b;padding:clamp(12px,2vw,24px);display:grid;gap:20px}
+.screen{background:#0b0d12;border:4px solid var(--ink);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:360px;overflow:hidden}
+.list{list-style:none;margin:0;padding:8px;max-height:420px;overflow:auto;border-right:3px solid #222;font-size:15px}
+.list li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;color:#cfe6ff}
+.list li small{display:block;color:#8aa0b8;font-size:13px}
+.list li:hover{background:#1a2130}
+.list li[aria-selected=true]{background:var(--sun);color:var(--ink)}
+.list li[aria-selected=true] small{color:#3a2c00}
+.list .n{opacity:.6}
+.info{padding:16px;display:flex;flex-direction:column;gap:12px;color:#fff}
+.info .top{display:flex;gap:14px;align-items:center}
+.art{width:96px;height:96px;flex:none;border:3px solid #fff;border-radius:10px}
+.info h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.pp{margin-top:10px;background:#47d16b}.pp:hover{background:#7dff9c}
+.chips span{border:2px solid #6c7a92;border-radius:20px;padding:2px 10px;color:#cfe6ff}
+.wave{position:relative;height:70px;background:#111724;border-radius:8px;overflow:hidden}
+.wave svg{width:100%;height:100%;display:block}
+.head{position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 8px #fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .lbl{flex-basis:100%;font-size:13px;color:#8aa0b8;margin-top:4px}
+.deckrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.cues{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.round{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);font-weight:800;font-size:17px;box-shadow:0 0 0 4px #444}
+#cue{background:#e3a21a;color:var(--ink)}
+#play{background:#47d16b;color:var(--ink)}
+#play.on{background:#7dff9c;box-shadow:0 0 0 4px #444,0 0 26px #47d16b}
+.jog{width:clamp(200px,30vw,320px);aspect-ratio:1;border-radius:50%;background:#bfbfc6;border:5px solid var(--ink);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 14px #8d8d96}
+.platter{width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a2a30 0 22%,#151518 23% 100%);border:4px solid var(--ink);display:grid;place-items:center;position:relative}
+.platter img{width:56%}
+.platter::after{content:"";position:absolute;top:6%;left:50%;width:5px;height:16%;background:var(--sun);border-radius:4px;transform:translateX(-50%)}
+.browse{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px}
+.knob{width:72px;height:72px;border-radius:50%;background:#3a3a42;border:4px solid var(--ink);position:relative;transition:transform .2s}
+.knob::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:20px;background:#fff;border-radius:3px;transform:translateX(-50%)}
+.browse .btn{padding:4px 18px}
+@media(max-width:760px){.screen{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:3px solid #222;max-height:260px}.deckrow{grid-template-columns:1fr 1fr}.jog{grid-column:1/-1;justify-self:center;order:-1}.browse{justify-self:end}}
+
+/* merch */
+#p-merch{background:#8a5a36;background-image:repeating-linear-gradient(0deg,transparent 0 118px,#141414 118px 124px),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 3px,transparent 3px 17px,rgba(255,255,255,.06) 17px 19px,transparent 19px 31px)}
+.soon{max-width:560px;margin:40px auto 0;background:var(--paper);color:var(--ink);padding:24px;transform:rotate(-1.5deg)}
+.soon h2{margin:0 0 6px;font-size:clamp(30px,5vw,44px);line-height:1.05}
+
+/* poster */
+#p-gigs{overflow-x:hidden;background:#6d5a8c;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 3px,transparent 3px 120px)}
+.poster{position:relative;max-width:760px;margin:34px auto 0;background:#272320;color:#ff5a2e;padding:clamp(16px,4vw,36px);transform:rotate(-1deg);font-family:'Big Shoulders Display',Impact,sans-serif;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(12px,3vw,30px);box-shadow:8px 10px 0 rgba(0,0,0,.35)}
+.tape{position:absolute;width:110px;height:34px;background:rgba(240,230,200,.75);border:2px solid rgba(0,0,0,.2)}
+.tape.a{top:-14px;left:-26px;transform:rotate(-35deg)}.tape.b{top:-14px;right:-26px;transform:rotate(35deg)}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-size:clamp(54px,10vw,96px);line-height:.85;display:flex;flex-direction:column;gap:6px;align-self:start}
+.poster .when{font-weight:700;font-size:22px;grid-column:1/-1;margin-bottom:8px;letter-spacing:.02em}
+.dates{display:flex;flex-direction:column}
+.tba{font-weight:900;font-size:clamp(48px,9vw,96px);line-height:.9;border-top:2px solid #ff5a2e;padding-top:14px}
+.dates>.v{font-family:var(--hand);color:#ffb39e;margin:14px 0}
+.tix{display:inline-flex;align-items:center;min-height:44px;color:#272320;background:#ff5a2e;border-radius:8px;padding:4px 14px;font-weight:700;font-size:20px;text-decoration:none}
+.date{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:2px solid #ff5a2e;padding:10px 0}
+.date .d{font-weight:900;font-size:clamp(44px,8vw,72px);line-height:.9}
+.date .v{font-family:var(--hand);font-size:14px;line-height:1.3;color:#ffb39e}
+.date .v b{display:block;color:#ff5a2e;font-size:16px;text-transform:uppercase}
+.date a{color:#272320;background:#ff5a2e;border-radius:8px;padding:4px 10px;font-weight:700;font-size:18px;text-decoration:none}
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid #ff5a2e;padding-top:10px;font-weight:700;font-size:20px}
+
+/* contact */
+#p-contact{background:#8fa3ad}
+.phone{max-width:380px;margin:0 auto;background:#1b1b1e;padding:14px;border-radius:46px 50px 44px 48px;border:5px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.phone .scr{background:#fdf7e8;color:var(--ink);border-radius:34px;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.notch{width:90px;height:18px;background:#1b1b1e;border-radius:0 0 14px 14px;margin:-26px auto 4px}
+.phone h2{margin:0;font-size:30px;line-height:1}
+.mail{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-weight:600;word-break:break-all}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;font-size:13px}
+.apps i{width:62px;height:62px;border:4px solid var(--ink);border-radius:18px 20px 16px 22px;display:grid;place-items:center;font:800 24px var(--hand);font-style:normal;color:#fff;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.apps a:hover i{transform:rotate(-6deg) scale(1.1)}
+.small{font-size:13px;opacity:.75;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="view" id="view">
+ <div class="stage" id="stage">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cartoon of Dommy Chong DJing on stage at night, seen from behind, with a crowd, speakers, a merch stand and a gig poster">
+<defs>
+ <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="dapple"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<g filter="url(#wob)" stroke="#141414" stroke-linejoin="round" stroke-linecap="round">
+ <!-- sky -->
+ <rect x="-20" y="-20" width="1640" height="1040" fill="#2a1f7a" stroke="none"/>
+ <g fill="none" stroke="#3d2fa6" stroke-width="26" opacity=".8">
+  <path d="M-20 120 C200 60 420 200 640 130 S1000 40 1200 140 1500 90 1640 150"/>
+  <path d="M-20 260 C180 210 380 300 600 250 S980 180 1180 270 1480 230 1640 260" stroke="#4a2c9a"/>
+ </g>
+ <g id="stars" fill="#fdbf12" stroke="none"></g>
+ <!-- hills on the horizon -->
+ <path d="M-20 380 C120 330 260 340 380 360 S640 320 800 350 1060 330 1220 355 1500 330 1640 350 L1640 520 L-20 520Z" fill="#1f5a48" stroke-width="5"/>
+ <path d="M-20 400 C200 380 380 395 560 385 S900 370 1100 390 1450 380 1640 395 L1640 520 L-20 520Z" fill="#17473a" stroke-width="5"/>
+
+ <!-- MERCH STAND (background left) -->
+ <g class="hot" id="merch" tabindex="0" role="link" aria-label="Merch stand: merch coming soon" data-go="merch"><g transform="translate(150 0)">
+  <rect x="110" y="250" width="330" height="200" fill="#000" opacity="0" stroke="none"/>
+  <path d="M130 300 L150 248 L420 248 L440 300 Z" fill="#f3efe4" stroke-width="5"/>
+  <path d="M164 248 L150 300 M208 248 L205 300 M252 248 L258 300 M296 248 L312 300 M340 248 L366 300 M384 248 L420 300" stroke="#d8401c" stroke-width="20" fill="none"/>
+  <path d="M130 300 L150 248 L420 248 L440 300 Z" fill="none" stroke-width="5"/>
+  <path d="M130 300 q22 18 44 0 q22 18 44 0 q22 18 44 0 q22 18 44 0 q22 18 44 0 q22 18 44 0 q22 18 44 0 q22 18 44 0" fill="#d8401c" stroke-width="5"/>
+  <path d="M150 312 L150 440 M420 312 L420 440" stroke-width="7"/>
+  <rect x="215" y="200" width="140" height="46" rx="8" fill="#fdbf12" stroke-width="5"/>
+  <text x="285" y="234" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="30" fill="#141414" stroke="none">MERCH</text>
+  <path d="M175 322 l14-8 h12 l14 8 l-6 12 -8-4 v34 h-26 v-34 l-8 4z" fill="#141414" stroke-width="4"/>
+  <path d="M232 320 l14-8 h12 l14 8 l-6 12 -8-4 v34 h-26 v-34 l-8 4z" fill="#fdbf12" stroke-width="4"/>
+  <path d="M289 322 l14-8 h12 l14 8 l-6 12 -8-4 v34 h-26 v-34 l-8 4z" fill="#d8401c" stroke-width="4"/>
+  <path d="M346 320 l14-8 h12 l14 8 l-6 12 -8-4 v34 h-26 v-34 l-8 4z" fill="#f3efe4" stroke-width="4"/>
+  <circle cx="300" cy="380" r="16" fill="#e9b48a" stroke-width="4"/><path d="M284 376 q16 -22 32 0" fill="#5a3b22" stroke-width="4"/>
+  <rect x="140" y="392" width="290" height="58" fill="#5b3a26" stroke-width="5"/>
+  <rect x="170" y="384" width="40" height="12" fill="#fdbf12" stroke-width="3"/><circle cx="380" cy="388" r="14" fill="#141414" stroke-width="3"/><circle cx="380" cy="388" r="4" fill="#fdbf12" stroke="none"/>
+ </g></g>
+
+ <g id="crowd"></g>
+
+ <!-- light beams -->
+ <g fill="#ffe27a" opacity=".16" stroke="none" style="mix-blend-mode:screen">
+  <path d="M330 70 L120 620 L470 620Z"/><path d="M560 70 L450 620 L760 620Z"/><path d="M1040 70 L860 620 L1180 620Z"/><path d="M1270 70 L1120 620 L1420 620Z"/>
+ </g>
+
+ <!-- truss -->
+ <rect x="-20" y="-10" width="1640" height="74" fill="#45434f" stroke-width="6"/>
+ <path d="M0 6 L40 56 L80 6 L120 56 L160 6 L200 56 L240 6 L280 56 L320 6 L360 56 L400 6 L440 56 L480 6 L520 56 L560 6 L600 56 L640 6 L680 56 L720 6 L760 56 L800 6 L840 56 L880 6 L920 56 L960 6 L1000 56 L1040 6 L1080 56 L1120 6 L1160 56 L1200 6 L1240 56 L1280 6 L1320 56 L1360 6 L1400 56 L1440 6 L1480 56 L1520 6 L1560 56 L1600 6" fill="none" stroke="#8b88a0" stroke-width="5"/>
+ <g fill="#2b2a33" stroke-width="5"><rect x="305" y="60" width="50" height="40" rx="8"/><rect x="535" y="60" width="50" height="40" rx="8"/><rect x="1015" y="60" width="50" height="40" rx="8"/><rect x="1245" y="60" width="50" height="40" rx="8"/></g>
+ <g fill="#fdbf12" stroke-width="4"><ellipse cx="330" cy="102" rx="20" ry="8"/><ellipse cx="560" cy="102" rx="20" ry="8"/><ellipse cx="1040" cy="102" rx="20" ry="8"/><ellipse cx="1270" cy="102" rx="20" ry="8"/></g>
+ <rect x="215" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
+ <path d="M219 60 L245 100 L219 140 L245 180 L219 220 L245 260 L219 300 L245 340 L219 380 L245 420 L219 460 L245 500 L219 540 L245 580 L219 620 L245 660" fill="none" stroke="#8b88a0" stroke-width="4"/>
+
+ <!-- right wing wall -->
+ <path d="M1360 70 L1640 40 L1640 1040 L1360 1040Z" fill="#4a3f78" stroke-width="6"/>
+ <path d="M1380 150 L1620 128 M1380 600 L1620 590" stroke="#3a3163" stroke-width="5" fill="none"/>
+
+ <!-- POSTER -->
+ <g class="hot" id="poster" tabindex="0" role="link" aria-label="Gig poster: see upcoming shows" data-go="gigs">
+  <g transform="rotate(-4 1490 360)">
+   <rect x="1405" y="225" width="170" height="250" fill="#272320" stroke-width="6"/>
+   <text x="1432" y="455" transform="rotate(-90 1432 455)" font-family="Big Shoulders Display" font-weight="900" font-size="58" fill="#ff5a2e" stroke="none">DOMMY</text>
+   <g fill="#ff5a2e" stroke="none" font-family="Big Shoulders Display" font-weight="900" font-size="30">
+    <text x="1478" y="268">DATES</text><text x="1490" y="318">TO BE</text><text x="1478" y="368">ANNO-</text><text x="1490" y="418">UNCED</text>
+   </g>
+   <g stroke="#ff5a2e" stroke-width="2"><path d="M1475 278 H1565 M1475 328 H1565 M1475 378 H1565 M1475 428 H1565"/></g>
+   <rect x="1395" y="215" width="40" height="16" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(-30 1415 223)"/>
+   <rect x="1545" y="215" width="40" height="16" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(30 1565 223)"/>
+  </g>
+ </g>
+
+ <!-- speakers -->
+ <g fill="#2b2b2f" stroke-width="6">
+  <rect x="20" y="430" width="200" height="230" rx="10"/><rect x="20" y="660" width="200" height="330" rx="10"/>
+  <rect x="1385" y="630" width="200" height="380" rx="10"/>
+ </g>
+ <g fill="#151517" stroke-width="5">
+  <circle cx="120" cy="545" r="70"/><circle cx="120" cy="760" r="60"/><circle cx="120" cy="905" r="60"/>
+  <circle cx="1485" cy="730" r="62"/><circle cx="1485" cy="905" r="78"/>
+ </g>
+ <g fill="#3d3d44" stroke-width="4"><circle cx="120" cy="545" r="26"/><circle cx="120" cy="760" r="22"/><circle cx="120" cy="905" r="22"/><circle cx="1485" cy="730" r="22"/><circle cx="1485" cy="905" r="30"/></g>
+
+ <!-- booth -->
+ <path d="M250 700 L1350 700 L1385 1040 L215 1040Z" fill="#1e1d22" stroke-width="6"/>
+ <path d="M270 640 L1330 640 L1352 706 L248 706Z" fill="#5a5862" stroke-width="6"/>
+ <g font-family="Shantell Sans" font-weight="800" font-size="92" fill="#fdbf12" stroke="#141414" stroke-width="6" paint-order="stroke" text-anchor="middle"><text x="440" y="975" transform="rotate(-4 440 950)">DOMMY</text><text x="1170" y="975" transform="rotate(3 1170 950)">CHONG</text></g>
+
+ <!-- DECKS -->
+ <g class="hot" id="decks" tabindex="0" role="link" aria-label="DJ decks: browse and play my music" data-go="decks">
+  <path id="cdjL" d="M320 598 L600 598 L612 690 L306 690Z" fill="#2f2e35" stroke-width="6"/>
+  <path d="M1000 598 L1280 598 L1296 690 L990 690Z" fill="#2f2e35" stroke-width="6"/>
+  <path d="M600 600 L1000 600 L1006 690 L594 690Z" fill="#3b3a42" stroke-width="6"/>
+  <rect x="345" y="606" width="80" height="26" rx="4" fill="#59d8f0" stroke-width="4"/><rect x="1175" y="606" width="80" height="26" rx="4" fill="#59d8f0" stroke-width="4"/>
+  <ellipse cx="480" cy="652" rx="72" ry="28" fill="#c9c9d0" stroke-width="5"/><ellipse cx="480" cy="652" rx="50" ry="18" fill="#1b1b1f" stroke-width="4"/><circle cx="480" cy="652" r="6" fill="#fdbf12" stroke="none"/>
+  <ellipse cx="1120" cy="652" rx="72" ry="28" fill="#c9c9d0" stroke-width="5"/><ellipse cx="1120" cy="652" rx="50" ry="18" fill="#1b1b1f" stroke-width="4"/><circle cx="1120" cy="652" r="6" fill="#fdbf12" stroke="none"/>
+  <g stroke-width="3"><circle cx="340" cy="672" r="10" fill="#e3a21a"/><circle cx="366" cy="676" r="10" fill="#47d16b"/><circle cx="1238" cy="672" r="10" fill="#e3a21a"/><circle cx="1264" cy="676" r="10" fill="#47d16b"/></g>
+  <g fill="#9a98a6" stroke-width="3"><circle cx="640" cy="618" r="8"/><circle cx="680" cy="618" r="8"/><circle cx="920" cy="618" r="8"/><circle cx="960" cy="618" r="8"/><circle cx="640" cy="648" r="8"/><circle cx="960" cy="648" r="8"/></g>
+ </g>
+
+ <!-- PHONE -->
+ <g class="hot" id="phone" tabindex="0" role="link" aria-label="Phone: get in touch" data-go="contact">
+  <g transform="rotate(18 1318 650)">
+   <rect x="1294" y="604" width="50" height="88" rx="10" fill="#141414" stroke-width="5"/>
+   <rect x="1300" y="612" width="38" height="70" rx="5" fill="#8ef0ff" stroke="none"/>
+   <path d="M1308 632 h22 M1308 646 h16 M1308 660 h20" stroke="#2a1f7a" stroke-width="4"/>
+  </g>
+  <path d="M1360 600 l14 -10 M1366 622 l18 -2 M1352 584 l6 -14" stroke="#fdbf12" stroke-width="5" fill="none"/>
+ </g>
+
+ <!-- DJ (seen from behind) -->
+ <g id="dj">
+  <!-- left arm reaching to deck -->
+  <path d="M690 840 Q600 760 520 680" fill="none" stroke="#141414" stroke-width="56"/>
+  <path d="M690 840 Q640 790 610 760" fill="none" stroke="#d8401c" stroke-width="44"/>
+  <path d="M612 762 Q560 715 522 682" fill="none" stroke="#e9b48a" stroke-width="40"/>
+  <ellipse cx="510" cy="668" rx="30" ry="22" fill="#e9b48a" stroke-width="6"/>
+  <!-- right arm raised -->
+  <path d="M900 830 Q1010 740 1100 590" fill="none" stroke="#141414" stroke-width="56"/>
+  <path d="M900 830 Q960 790 1010 730" fill="none" stroke="#d8401c" stroke-width="44"/>
+  <path d="M1006 734 Q1060 670 1100 592" fill="none" stroke="#e9b48a" stroke-width="40"/>
+  <path d="M1085 600 C1070 560 1080 520 1098 518 L1104 470 C1106 455 1122 456 1122 472 L1122 512 L1130 462 C1132 446 1150 448 1148 466 L1142 516 L1152 478 C1156 464 1172 468 1168 484 L1158 530 L1172 508 C1180 496 1196 504 1188 518 L1160 572 C1150 594 1120 612 1085 600Z" fill="#e9b48a" stroke-width="6"/>
+  <!-- torso -->
+  <path d="M600 1045 C600 900 640 800 800 785 C960 800 1000 900 1000 1045Z" fill="#d8401c" stroke-width="7"/>
+  <path d="M700 1000 q20-60 10-130 M900 1000 q-20-60 -10-130" fill="none" stroke="#a32b10" stroke-width="6"/>
+  <!-- neck + headphones round neck -->
+  <path d="M760 760 L760 800 Q800 815 840 800 L840 760Z" fill="#e9b48a" stroke-width="6"/>
+  <path d="M730 790 Q800 840 870 790" fill="none" stroke="#141414" stroke-width="16"/>
+  <ellipse cx="728" cy="790" rx="26" ry="32" fill="#1b1b1f" stroke-width="6"/><ellipse cx="872" cy="790" rx="26" ry="32" fill="#1b1b1f" stroke-width="6"/>
+  <!-- head (back view) -->
+  <ellipse cx="728" cy="700" rx="16" ry="24" fill="#e9b48a" stroke-width="6"/><ellipse cx="872" cy="700" rx="16" ry="24" fill="#e9b48a" stroke-width="6"/>
+  <ellipse cx="800" cy="690" rx="74" ry="86" fill="#e9b48a" stroke-width="7"/>
+  <path d="M728 700 C720 620 760 598 800 598 C850 596 884 625 874 702 C870 730 860 748 846 756 Q838 742 826 756 Q814 742 800 758 Q786 742 774 756 Q762 742 754 756 C740 748 732 728 728 700Z" fill="#b8893a" stroke-width="7"/>
+  <path d="M760 630 q10 30 4 60 M800 615 q8 40 0 90 M840 630 q-6 30 0 70" fill="none" stroke="#8a6326" stroke-width="5"/>
+ </g>
+
+ <!-- labels -->
+ <g class="lab" data-for="decks"><path class="sh" d="M380 820 C360 770 400 740 440 705"/><path d="M380 820 C360 770 400 740 440 705"/><path class="sh" d="M418 712 L442 703 L436 728"/><path d="M418 712 L442 703 L436 728"/><text x="290" y="850">my music</text></g>
+ <g class="lab" data-for="merch"><path class="sh" d="M700 225 C660 190 630 205 600 240"/><path d="M700 225 C660 190 630 205 600 240"/><path class="sh" d="M598 216 L598 242 L622 236"/><path d="M598 216 L598 242 L622 236"/><text x="705" y="238">merch</text></g>
+ <g class="lab" data-for="poster"><path class="sh" d="M1290 180 C1340 160 1380 175 1405 215"/><path d="M1290 180 C1340 160 1380 175 1405 215"/><path class="sh" d="M1382 205 L1406 217 L1410 192"/><path d="M1382 205 L1406 217 L1410 192"/><text x="1100" y="195">upcoming gigs</text></g>
+ <g class="lab" data-for="phone"><path class="sh" d="M1190 790 C1260 790 1300 750 1310 705"/><path d="M1190 790 C1260 790 1300 750 1310 705"/><path class="sh" d="M1294 722 L1311 702 L1326 724"/><path d="M1294 722 L1311 702 L1326 724"/><text x="1180" y="805" text-anchor="end">say hi</text></g>
+</g>
+</svg>
+ </div>
+</div>
+
+<div class="brand"><img alt="" src="data:image/png;base64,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"><div><b>Dommy Chong</b><small>click stuff on stage<span class="sw">swipe to look around ↔</span></small></div></div>
+<nav class="jump" aria-label="Pages"><a href="#decks">music</a><a href="#merch">merch</a><a href="#gigs">gigs</a><a href="#contact">contact</a></nav>
+
+<!-- ============ DECKS ============ -->
+<section class="page" id="p-decks" aria-label="My music">
+ <div class="bar"><button class="back">← back to the gig</button><h1>Dig through my crate</h1><p class="note">Scroll the list, spin the jog wheel or use the arrow keys, then hit play for a 30-second preview.</p></div>
+ <div class="cdj chunky">
+  <div class="screen">
+   <ol class="list" id="list" role="listbox" aria-label="Tracks" tabindex="0"></ol>
+   <div class="info" id="info" aria-live="polite"></div>
+  </div>
+  <div class="deckrow">
+   <div class="cues"><button class="round" id="cue" aria-label="Back to start">CUE</button><button class="round" id="play" aria-label="Play preview">▶ PLAY</button></div>
+   <div class="jog" id="jog" aria-label="Jog wheel: drag or scroll to browse"><div class="platter" id="platter"><img alt="" src="data:image/png;base64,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"></div></div>
+   <div class="browse"><span>browse</span><button class="btn" id="up" aria-label="Previous track">▲</button><div class="knob" id="knob"></div><button class="btn" id="down" aria-label="Next track">▼</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ MERCH ============ -->
+<section class="page" id="p-merch" aria-label="Merch">
+ <div class="bar"><button class="back">← back to the gig</button><h1>The merch table</h1></div>
+ <div class="soon chunky"><h2>Merch coming soon</h2><p>Nothing on the table yet. Tees, stickers and more are on the way.</p><div class="row"><a class="btn" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">Follow on TikTok</a></div></div>
+</section>
+
+<!-- ============ GIGS ============ -->
+<section class="page" id="p-gigs" aria-label="Upcoming gigs">
+ <div class="bar"><button class="back">← back to the gig</button><h1>Upcoming gigs</h1><p class="note">No dates yet. Follow along to hear first.</p></div>
+ <div class="poster"><span class="tape a"></span><span class="tape b"></span>
+  <div class="when">DOMMY CHONG · LIVE</div>
+  <div class="vert"><span>DOMMY</span><span>CHONG</span></div>
+  <div class="dates"><div class="tba">DATES<br>TO BE<br>ANNOUNCED</div><p class="v">New shows land on Instagram and TikTok first.</p><div class="row"><a class="tix" href="https://www.instagram.com/dommychong__/" target="_blank" rel="noopener">Instagram</a><a class="tix" href="https://www.tiktok.com/@dommychong" target="_blank" rel="noopener">TikTok</a></div></div>
+  <div class="foot"><span>DNB · JUNGLE · HOUSE · FUTURE BASS</span><span>ALL NIGHT LONG</span></div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="p-contact" aria-label="Contact">
+ <div class="bar"><button class="back">← back to the gig</button><h1>Say hi</h1></div>
+ <div class="phone"><div class="scr"><div class="notch"></div>
+  <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="filter:url(#wob)"><circle cx="60" cy="60" r="56" fill="#d8401c" stroke="#141414" stroke-width="5"/><ellipse cx="60" cy="66" rx="30" ry="36" fill="#e9b48a" stroke="#141414" stroke-width="5"/><path d="M30 62 C28 34 44 24 60 24 C80 24 94 36 90 62 L84 50 L74 54 L66 44 L56 52 L46 44 L38 54Z" fill="#b8893a" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><ellipse cx="50" cy="70" rx="5" ry="3" fill="#141414"/><ellipse cx="72" cy="70" rx="5" ry="3" fill="#141414"/><path d="M52 88 q8 6 18 0" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>
+  <h2>Dommy Chong</h2><p class="small" style="opacity:1">producer & DJ · bookings, remixes, collabs</p>
+  <div class="mail"><a class="btn" href="mailto:dommychong1@gmail.com">dommychong1@gmail.com</a><button class="btn" id="copy">Copy</button></div>
+  <div class="apps" id="apps"></div>
+  
+ </div></div>
+</section>
+
+<div class="grain"></div><div class="fibre"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+
+/* stars */
+const stars=$('#stars');
+for(let i=0;i<70;i++){const x=rnd()*1600,y=rnd()*330,r=rnd()<.15?9:2+rnd()*2.5;
+ if(r>5)el('path',{d:`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`},stars);
+ else el('circle',{cx:x,cy:y,r,fill:rnd()<.5?'#fdbf12':'#ff8a5c'},stars)}
+
+/* crowd: back rows small, front rows big */
+const crowd=$('#crowd'),tops=['#d8401c','#fdbf12','#3a7bd5','#47d16b','#f3efe4','#e0569b','#141414','#7b4fd6','#2fb3a6'],skins=['#e9b48a','#c98c5f','#8a5a3a','#f1c9a5','#5e3b25'],hairs=['#141414','#5a3b22','#b8893a','#d8401c','#3d2a1a','#e9e2d0'];
+for(let r=0;r<7;r++){const y=430+r*34,s=.5+r*.13,step=58*s,sw=3+s*2.5;
+ for(let x=-30+(r%2)*step/2;x<1640;x+=step*(.8+rnd()*.4)){
+  const g=el('g',{'stroke-width':sw},crowd),j=y+rnd()*10,up=rnd()<.35,c=tops[(rnd()*tops.length)|0];
+  if(up){const lx=x-22*s,rx=x+22*s;el('path',{d:`M${lx} ${j+10*s}L${lx-10*s} ${j-50*s}M${rx} ${j+10*s}L${rx+10*s} ${j-50*s}`,fill:'none',stroke:'#141414','stroke-width':16*s},g);el('path',{d:`M${lx} ${j+10*s}L${lx-10*s} ${j-50*s}M${rx} ${j+10*s}L${rx+10*s} ${j-50*s}`,fill:'none',stroke:c,'stroke-width':9*s},g);const sk=skins[(rnd()*5)|0];el('circle',{cx:lx-10*s,cy:j-54*s,r:7*s,fill:sk},g);el('circle',{cx:rx+10*s,cy:j-54*s,r:7*s,fill:sk},g)}
+  el('rect',{x:x-26*s,y:j,width:52*s,height:90*s,rx:20*s,fill:c},g);
+  el('circle',{cx:x,cy:j-14*s,r:17*s,fill:skins[(rnd()*5)|0]},g);
+  el('path',{d:`M${x-17*s} ${j-12*s}C${x-19*s} ${j-36*s} ${x+19*s} ${j-36*s} ${x+17*s} ${j-12*s}Q${x} ${j-4*s} ${x-17*s} ${j-12*s}Z`,fill:hairs[(rnd()*6)|0]},g)}}
+
+/* hand-drawn "boil": swap the wobble seed a few times a second */
+const turb=$('#turb');let boil=null;
+const startBoil=()=>{if(reduce||boil)return;let i=0;boil=setInterval(()=>turb.setAttribute('seed',[2,5,8][i++%3]),160)};
+const stopBoil=()=>{clearInterval(boil);boil=null};
+startBoil();
+
+/* centre the scene on narrow screens */
+const view=$('#view'),stage=$('#stage');
+const centre=()=>view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;centre();addEventListener('resize',centre);
+
+/* hover links labels */
+$$('.hot').forEach(h=>{const lab=$(`.lab[data-for="${h.id}"]`);
+ const on=v=>{h.classList.toggle('on',v);lab&&lab.classList.toggle('on',v)};
+ h.addEventListener('pointerenter',()=>on(true));h.addEventListener('pointerleave',()=>on(false));
+ h.addEventListener('focus',()=>on(true));h.addEventListener('blur',()=>on(false));
+ h.addEventListener('click',()=>go(h.dataset.go));
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(h.dataset.go)}})});
+$$('.lab').forEach(l=>{l.style.cursor='pointer';l.addEventListener('click',()=>go($('#'+l.dataset.for).dataset.go))});
+
+/* camera zoom */
+const target={decks:'cdjL',merch:'merch',gigs:'poster',contact:'phone'};
+let current=null;
+function zoomTo(name,instant){
+ const t=$('#'+target[name]).getBoundingClientRect(),s0=stage.getBoundingClientRect();
+ const vw=innerWidth,vh=innerHeight,cx=t.left+t.width/2,cy=t.top+t.height/2;
+ const s=Math.min(8,Math.sqrt(vw/t.width*vh/t.height)*1.15);
+ if(instant)stage.style.transition='none';
+ stage.style.transformOrigin=`${cx-s0.left}px ${cy-s0.top}px`;
+ stage.style.transform=`translate(${vw/2-cx}px,${vh/2-cy}px) scale(${s})`;
+ stage.classList.add('zoomed');stage.classList.toggle('into-decks',name==='decks');
+ if(instant){stage.offsetWidth;stage.style.transition=''}
+}
+function go(name){if(location.hash!=='#'+name)location.hash=name;else show(name)}
+function show(name,instant){
+ if(!target[name]){home();return}
+ if(current===name)return;
+ $$('.page.open').forEach(p=>p.classList.remove('open'));
+ current=name;document.body.classList.add('home-hidden');stopBoil();
+ zoomTo(name,instant||reduce);
+ setTimeout(()=>{if(current!==name)return;const p=$('#p-'+name);p.classList.add('open');p.querySelector('.back').focus({preventScroll:true});if(name==='decks')$('#list').focus({preventScroll:true})},instant||reduce?0:850);
+}
+function home(){
+ if(!current)return;const was=current;current=null;stopPreview();
+ $$('.page.open').forEach(p=>p.classList.remove('open'));
+ stage.style.transform='';stage.classList.remove('zoomed','into-decks');document.body.classList.remove('home-hidden');startBoil();
+ setTimeout(()=>$('#'+(was==='decks'?'decks':target[was])).focus({preventScroll:true}),reduce?0:900);
+}
+$$('.back').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);home()}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(current){history.replaceState(null,'',location.pathname+location.search);home()}}});
+if(location.hash.length>1)requestAnimationFrame(()=>show(location.hash.slice(1),true));
+
+/* toast */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+
+/* ================= DECKS ================= */
+const LINKS={bc:'https://dommychong.bandcamp.com',sp:'https://open.spotify.com/artist/06lXGliBZAk6vKtuGYBcgU',sc:'https://on.soundcloud.com/tZ7A9nr1oppNfXIpvz',am:'https://music.apple.com/gb/artist/dommy-chong/1527928920'};
+// bpm confirmed by Dom; keys are not shown on the site (Dom asked to hide them)
+const tracks=[
+ {t:'Need a Break',slug:'need-a-break',bpm:126,k:'8B',key:'C major',y:2026},
+ {t:'My Destiny',ft:'feat. Grace Jago',slug:'my-destiny',bpm:132,k:'1A',key:'Ab minor',y:2025},
+ {t:'Care at all',slug:'care-at-all',bpm:128,k:'11A',key:'F# minor',y:2024},
+ {t:'Psych Dance',slug:'psych-dance',bpm:140,k:'10A',key:'B minor',y:2023},
+ {t:'I Wanna Be Down',slug:'i-wanna-be-down',bpm:172,k:'10A',key:'B minor',y:2022},
+ {t:'Summer in the Sahara',slug:'summer-in-the-sahara',bpm:175,k:'2B',key:'F# major',y:2022},
+ {t:'Wave',slug:'wave',bpm:175,k:'2A',key:'Eb minor',y:2022},
+ {t:'Hofmann',slug:'hofmann',bpm:175,k:'9A*',key:'E minor',y:2022},
+ {t:'Reverse Rodeo',slug:'reverse-rodeo',bpm:88,k:'4A*',key:'F minor',y:2021}];
+const PEAKS={"care-at-all":[1,21,18,55,47,89,14,87,19,97,64,65,88,75,83,56,97,53,83,65,93,78,80,80,92,72,79,90,66,76,45,77,66,90,58,89,35,81,17,92,68,64,90,76,80,59,99,58,80,64,46,47,11,1,88,70,83,90,65,93,46,70,54,97,62,91,40,96,19,92,69,72,87,75,84,59,87,57,79,62,41,41,8,5,84,57,68,71,65,76,33,80,47,80,50,82,46,79,8,88,56,72,70,67,81,56,81,53,77,47,40,37,29,17,41,20,23,13,9,2],"hofmann":[6,19,32,37,42,75,38,73,42,19,66,65,65,66,60,38,81,19,87,65,10,76,66,60,61,66,61,92,60,57,61,72,60,53,37,30,50,57,51,53,60,66,69,67,59,70,86,56,68,1,47,88,82,84,67,61,73,77,61,62,79,48,85,51,40,93,77,68,51,67,63,99,62,67,57,53,81,68,85,73,61,62,78,47,85,51,42,96,62,79,52,67,64,99,61,66,56,56,97,79,90,46,34,42,80,49,75,63,18,74,24,44,53,12,21,31,17,19,7,2],"i-wanna-be-down":[6,20,32,48,61,75,84,85,73,77,83,76,86,85,90,85,88,86,94,82,83,87,71,99,93,96,98,91,71,54,47,53,58,61,84,97,84,84,85,91,84,86,84,89,74,91,80,82,83,85,88,86,77,79,80,72,87,83,85,86,83,90,86,78,79,78,75,80,86,92,77,85,85,82,83,81,82,82,86,88,85,86,84,85,89,82,81,83,83,87,92,82,80,81,84,87,80,66,83,80,70,87,80,85,84,82,90,82,74,68,61,32,55,46,40,30,24,16,6,1],"my-destiny":[5,11,16,24,64,73,75,72,70,66,59,77,78,76,67,78,72,71,78,82,78,76,75,76,70,69,87,82,78,72,61,49,50,86,80,77,69,71,71,70,81,79,86,81,85,74,78,63,84,69,90,90,90,82,90,72,76,69,67,76,61,67,63,64,76,67,99,68,78,68,50,70,74,52,86,88,42,2,64,77,84,76,61,77,79,74,58,68,81,57,65,23,72,74,64,76,62,81,51,61,68,80,55,87,78,57,79,62,78,69,69,49,53,42,34,22,18,13,7,1],"need-a-break":[4,14,22,35,43,59,56,96,52,55,54,62,58,60,48,98,58,51,59,63,56,60,95,56,56,53,63,59,64,61,98,56,55,63,63,54,66,76,87,64,60,69,65,61,60,98,60,60,61,64,59,68,60,99,57,60,65,66,62,64,91,68,62,54,66,62,64,60,97,56,60,56,64,59,62,55,99,62,53,63,67,63,68,98,60,58,58,62,57,61,60,98,56,55,63,69,56,67,82,78,57,61,61,52,63,61,97,60,58,56,53,41,41,30,45,22,16,12,7,1],"psych-dance":[3,12,33,36,46,57,96,89,77,87,68,68,67,99,68,87,78,73,66,66,98,58,88,76,70,62,74,83,67,63,63,62,63,83,75,60,97,61,64,67,92,78,61,91,62,63,69,99,62,52,96,63,65,70,94,64,72,87,62,64,66,93,61,77,80,70,62,59,94,69,92,74,70,67,73,83,66,92,66,66,61,80,90,70,74,59,77,68,88,61,60,81,61,58,64,83,62,58,79,60,59,67,86,59,72,79,67,66,61,76,46,47,42,32,27,23,25,16,8,1],"reverse-rodeo":[4,22,25,29,40,41,53,56,55,52,54,55,83,69,33,28,37,35,44,51,99,50,51,49,40,52,52,93,56,53,54,42,51,54,51,74,82,50,44,97,54,53,95,32,31,33,35,38,44,84,71,51,53,43,45,52,54,54,54,55,80,73,50,53,40,50,54,54,49,51,50,76,73,33,34,36,35,43,49,98,49,54,52,39,50,51,88,59,53,55,44,52,54,51,66,79,50,44,92,61,50,95,34,29,31,37,42,47,75,66,40,36,25,23,23,19,14,10,6,1],"summer-in-the-sahara":[7,15,29,52,43,95,70,60,79,82,67,96,60,64,87,53,92,61,49,70,69,64,90,51,47,90,56,99,59,54,78,71,73,87,55,57,89,50,85,58,54,77,62,76,97,68,74,93,62,98,55,49,85,55,77,76,46,38,84,40,91,43,35,77,41,71,63,38,32,81,35,94,71,67,91,58,91,61,47,29,84,34,84,57,36,76,25,71,86,65,68,90,59,96,70,63,89,55,97,87,58,66,95,58,95,57,52,85,41,77,52,33,28,50,24,36,16,11,9,1],"wave":[5,14,24,37,46,30,48,63,60,61,61,60,60,64,63,61,60,67,62,61,60,60,59,59,65,59,37,34,56,62,62,58,58,58,59,64,60,64,66,68,62,61,62,67,63,68,86,83,69,81,83,82,77,87,84,77,83,87,99,85,90,86,82,85,84,81,78,76,81,63,42,71,43,67,50,19,41,75,45,86,61,43,74,40,69,48,34,34,76,49,80,62,42,74,39,72,41,16,43,75,43,87,58,38,75,39,70,61,58,33,61,35,53,32,19,26,11,14,5,0]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const list=$('#list');let sel=0;
+list.innerHTML=tracks.map((t,i)=>`<li role="option" id="tr${i}" aria-selected="false"><span class="n">${i+1}</span><span>${esc(t.t)}<small>${t.ft?esc(t.ft)+' · ':''}${t.y}</small></span><span>${t.bpm} bpm</span></li>`).join('');
+list.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick([...list.children].indexOf(li))});
+list.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();pick(sel+1)}if(e.key==='ArrowUp'){e.preventDefault();pick(sel-1)}if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePlay()}});
+const wave=t=>`<svg viewBox="0 0 600 70" preserveAspectRatio="none">${PEAKS[t.slug].map((v,x)=>{const h=4+v*.62;return `<rect x="${x*5}" y="${35-h/2}" width="3" height="${h}" rx="1.5" fill="${x%16<2?'#fdbf12':'#59d8f0'}"/>`}).join('')}</svg>`;
+function pick(i){
+ const was=sel;sel=(i+tracks.length)%tracks.length;
+ [...list.children].forEach((li,k)=>li.setAttribute('aria-selected',k===sel));
+ list.setAttribute('aria-activedescendant','tr'+sel);
+ list.children[sel].scrollIntoView({block:'nearest'});
+ $('#knob').style.transform=`rotate(${sel*40}deg)`;
+ if(was!==sel||!$('#info').innerHTML){const playing=!audio.paused;stopPreview();audio.src='audio/'+tracks[sel].slug+'.mp3';renderInfo();if(playing)startPreview()}
+}
+function renderInfo(){const t=tracks[sel];
+ $('#info').innerHTML=`<div class="top"><img class="art" src="covers/${t.slug}.jpg" alt="${esc(t.t)} cover art"><div><h2>${esc(t.t)}</h2>${t.ft?`<p style="margin:0 0 6px;color:#cfe6ff">${esc(t.ft)}</p>`:''}<div class="chips"><span>${t.bpm} bpm</span><span>${t.y}</span></div><button class="btn pp" id="pp">${audio.paused?"▶ Play preview":"❚❚ Pause"}</button></div></div>
+ <div class="wave" id="wave">${wave(t)}<div class="head" id="head"></div></div>
+ <div class="row"><span class="lbl">Listen on</span>${[['Spotify',LINKS.sp],['Apple Music',LINKS.am],['SoundCloud',LINKS.sc]].map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+ <div class="row"><span class="lbl">Buy it</span>${LINKS.bc?`<a class="btn" href="${LINKS.bc}/track/${t.slug}" target="_blank" rel="noopener">Buy the WAV on Bandcamp</a>${t.stems?`<a class="btn" href="${t.stems}" target="_blank" rel="noopener">Buy the stems</a>`:''}`:'<button class="btn buy">WAV download</button>'}</div>`;
+ $$('#info .buy').forEach(b=>b.addEventListener('click',()=>toast('WAV downloads are coming soon on Bandcamp')));
+ $('#pp').onclick=togglePlay;
+ $('#wave').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration){audio.currentTime=(e.clientX-r.left)/r.width*audio.duration;if(audio.paused)startPreview()}});
+}
+$('#up').onclick=()=>pick(sel-1);$('#down').onclick=()=>pick(sel+1);
+
+/* jog wheel: drag or scroll to browse, spins while playing */
+const jog=$('#jog'),plat=$('#platter');let ang=0,acc=0,last=null;
+const turn=d=>{ang+=d;plat.style.transform=`rotate(${ang}deg)`;acc+=d;while(acc>45){acc-=45;pick(sel+1)}while(acc<-45){acc+=45;pick(sel-1)}};
+jog.addEventListener('wheel',e=>{e.preventDefault();turn(e.deltaY*.4)},{passive:false});
+const angAt=e=>{const r=jog.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+jog.addEventListener('pointerdown',e=>{last=angAt(e);jog.setPointerCapture(e.pointerId)});
+jog.addEventListener('pointermove',e=>{if(last==null)return;const a=angAt(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;turn(d)});
+jog.addEventListener('pointerup',()=>last=null);
+
+/* preview: 30-second clip of each track */
+const audio=new Audio();audio.preload='none';let raf;
+const turnSpin=()=>{ang+=4;plat.style.transform=`rotate(${ang}deg)`};
+function startPreview(){
+ audio.play().catch(()=>toast('Your browser blocked the preview: tap play again'));
+ $('#play').classList.add('on');$('#play').textContent='❚❚ PAUSE';const pp=$('#pp');if(pp)pp.textContent='❚❚ Pause';
+ const tick=()=>{const h=$('#head');if(h&&audio.duration)h.style.left=audio.currentTime/audio.duration*100+'%';if(!reduce)turnSpin();raf=requestAnimationFrame(tick)};cancelAnimationFrame(raf);tick();
+}
+function stopPreview(){audio.pause();cancelAnimationFrame(raf);const b=$('#play');b.classList.remove('on');b.textContent='▶ PLAY';const pp=$('#pp');if(pp)pp.textContent='▶ Play preview'}
+audio.addEventListener('ended',()=>{stopPreview();audio.currentTime=0});
+function togglePlay(){audio.paused?startPreview():stopPreview()}
+$('#play').onclick=togglePlay;
+$('#cue').onclick=()=>{stopPreview();audio.currentTime=0;const h=$('#head');if(h)h.style.left='0'};
+pick(0);
+
+/* ================= GIGS ================= */
+
+/* ================= CONTACT ================= */
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('dommychong1@gmail.com');toast('Email copied')}catch(e){toast('Copy blocked: the address is dommychong1@gmail.com')}};
+const apps=[['Instagram','#e0569b','IG','https://www.instagram.com/dommychong__/'],['TikTok','#141414','TT','https://www.tiktok.com/@dommychong'],['Spotify','#1f9e52','Sp',LINKS.sp],['SoundCloud','#ff6a1a','SC',LINKS.sc],['Apple Music','#e0364f','AM',LINKS.am],['Bandcamp','#2fb3a6','BC',LINKS.bc]];
+$('#apps').innerHTML=apps.map(a=>`<a href="${a[3]}" target="_blank" rel="noopener"><i style="background:${a[1]}">${a[2]}</i>${a[0]}</a>`).join('');
+}
+</script>
+</body>
+</html>
