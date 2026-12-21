@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- the gig (home) ---------- */
 .view{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .view::-webkit-scrollbar{display:none}
-.stage{position:relative;height:100svh;width:max(100vw,160svh);transition:transform 1s cubic-bezier(.6,0,.3,1);will-change:transform}
+.stage{position:relative;height:100svh;width:max(100vw,160svh);overflow:clip;transition:transform 1s cubic-bezier(.6,0,.3,1);will-change:transform}
 .stage svg{display:block;width:100%;height:100%}
 #dj{transition:opacity .6s}.into-decks #dj{opacity:0}
 .hot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
@@ -81,7 +81,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .info h2{margin:0;color:var(--sun);font-size:clamp(24px,3vw,34px);line-height:1.05}
 .btn.stream{background:var(--sun)}.btn.stream:hover{background:#ffd54f}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
-.pp{margin-top:10px;background:#47d16b}.pp:hover{background:#7dff9c}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.pp{background:#47d16b}.pp:hover{background:#7dff9c}
 .chips span{border:2px solid var(--sun);border-radius:20px;padding:2px 10px;color:var(--sun)}
 .wave{position:relative;height:70px;flex:none;background:#111724;border-radius:8px;overflow:hidden}
 .wave svg{width:100%;height:100%;display:block}
@@ -106,12 +107,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #p-decks.open,#p-contact.open{display:flex;flex-direction:column}
 #p-decks .bar,#p-contact .bar{flex:none;margin-bottom:12px}
 .cdj{flex:1;min-height:0;width:100%;grid-template-rows:minmax(0,1fr) auto;gap:14px}
-.screen{min-height:0}.list{max-height:none}.info{overflow:auto;gap:min(12px,1.2vh)}.wave{height:min(70px,7vh)}.art{width:min(96px,11vh);height:min(96px,11vh)}.info .row .lbl{margin-top:0}
+.screen{min-height:0}.list{max-height:none}.info{overflow:auto;scrollbar-width:none;gap:min(12px,1.2vh)}.info::-webkit-scrollbar{display:none}.wave{height:min(70px,7vh)}.art{width:min(96px,11vh);height:min(96px,11vh)}.info .row .lbl{margin-top:0}
 .jog{width:min(30vw,24vh)}.round{width:min(84px,10vh);height:min(84px,10vh);font-size:15px}.knob{width:min(72px,8vh);height:min(72px,8vh)}
 .phone{flex:0 1 auto;min-height:0;display:flex;width:100%}.phone .scr{flex:1;overflow:auto;scrollbar-width:none;gap:min(12px,1.4vh);padding-block:min(26px,3vh)}
 .phone .scr>svg{width:min(120px,13vh);height:min(120px,13vh);flex:none}.apps i{width:min(62px,7vh);height:min(62px,7vh)}
 }
-@media(min-width:761px) and (max-height:820px){.info .row .lbl{display:none}.info{padding:12px}.pp{margin-top:6px}#p-decks .note{display:none}.jog{width:min(30vw,22vh)}.info h2{font-size:26px}.info .btn{min-height:40px;padding-block:6px}}
+@media(min-width:761px) and (max-height:820px){.info .row .lbl{display:none}.info{padding:12px}#p-decks .note{display:none}.jog{width:min(30vw,22vh)}.info h2{font-size:26px}.info .btn{min-height:40px;padding-block:6px}}
+@media(min-width:761px) and (max-height:700px){.info{gap:6px;padding:10px}.info .wave{height:5vh}.info .btn{min-height:36px;padding-block:3px}.info h2{font-size:24px}.jog{width:min(30vw,19vh)}.art{width:min(96px,10vh);height:min(96px,10vh)}}
 @media(max-width:760px){.screen{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:3px solid #222;max-height:260px}.deckrow{grid-template-columns:1fr 1fr}.jog{grid-column:1/-1;justify-self:center;order:-1}.browse{justify-self:end}}
 
 /* merch */
@@ -171,8 +173,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .poster .join{font-family:var(--hand);color:#ffb39e}.poster .join label{color:#ff5a2e}
 
 /* lasers: own layer outside the wobble filter so moving them doesn't re-filter the scene */
-.stage svg.front{position:absolute;inset:0}
-.lasers{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1.6;transform:translateY(-50%);pointer-events:none;overflow:hidden;transition:opacity .4s}/* same box the slice-fitted scene uses */
+.stage>svg,.lasers{position:absolute;left:0;width:100%;height:max(62.5vw,100svh);top:calc(min(0px,100svh - 62.5vw)*.2)}/* wide, short screens: crop mostly from the bottom so the top rig stays in view */
+.lasers{pointer-events:none;overflow:hidden;transition:opacity .4s}
 .stage .lasers svg{position:absolute;inset:0;overflow:visible;will-change:transform,opacity}
 .stage svg.front{pointer-events:none}.stage svg.front>g{pointer-events:visiblePainted}/* clicks fall through empty areas to the merch stand behind */
 .lz{animation:sweep 7s ease-in-out infinite}
@@ -330,10 +332,10 @@ button{font:inherit;color:inherit;cursor:pointer}
  </g>
 
  <!-- labels -->
- <g class="lab" data-for="decks"><path class="sh" d="M380 820 C360 770 400 740 440 705"/><path d="M380 820 C360 770 400 740 440 705"/><path class="sh" d="M418 712 L442 703 L436 728"/><path d="M418 712 L442 703 L436 728"/><text x="290" y="850">my music</text></g>
+ <g class="lab" data-for="decks"><path class="sh" d="M372 758 C400 752 428 736 440 705"/><path d="M372 758 C400 752 428 736 440 705"/><path class="sh" d="M418 712 L442 703 L436 728"/><path d="M418 712 L442 703 L436 728"/><text x="170" y="778">my music</text></g>
  <g class="lab" data-for="merch"><path class="sh" d="M700 225 C660 190 630 205 600 240"/><path d="M700 225 C660 190 630 205 600 240"/><path class="sh" d="M598 216 L598 242 L622 236"/><path d="M598 216 L598 242 L622 236"/><text x="705" y="238">merch</text></g>
  <g class="lab" data-for="poster" transform="translate(-90 -20)"><path class="sh" d="M1290 180 C1340 160 1380 175 1405 215"/><path d="M1290 180 C1340 160 1380 175 1405 215"/><path class="sh" d="M1382 205 L1406 217 L1410 192"/><path d="M1382 205 L1406 217 L1410 192"/><text x="1100" y="195">upcoming gigs</text></g>
- <g class="lab" data-for="phone"><path class="sh" d="M1190 790 C1260 790 1300 750 1310 705"/><path d="M1190 790 C1260 790 1300 750 1310 705"/><path class="sh" d="M1294 722 L1311 702 L1326 724"/><path d="M1294 722 L1311 702 L1326 724"/><text x="1180" y="805" text-anchor="end">say hi</text></g>
+ <g class="lab" data-for="phone"><path class="sh" d="M1190 758 C1250 756 1296 738 1310 705"/><path d="M1190 758 C1250 756 1296 738 1310 705"/><path class="sh" d="M1294 722 L1311 702 L1326 724"/><path d="M1294 722 L1311 702 L1326 724"/><text x="1180" y="773" text-anchor="end">say hi</text></g>
 </g>
 </svg>
  </div>
@@ -498,10 +500,10 @@ function pick(i){
  if(was!==sel||!$('#info').innerHTML){const playing=!audio.paused;stopPreview();audio.src='audio/'+tracks[sel].slug+'.mp3';renderInfo();if(playing)startPreview()}
 }
 function renderInfo(){const t=tracks[sel];
- $('#info').innerHTML=`<div class="top"><img class="art" src="covers/${t.slug}.jpg" alt="${esc(t.t)} cover art"><div><h2>${esc(t.t)}</h2>${t.ft?`<p style="margin:0 0 6px;color:#cfe6ff">${esc(t.ft)}</p>`:''}<div class="chips"><span>${t.bpm} bpm</span><span>${t.y}</span></div><button class="btn pp" id="pp">${audio.paused?"▶ Play preview":"❚❚ Pause"}</button></div></div>
+ $('#info').innerHTML=`<div class="top"><img class="art" src="covers/${t.slug}.jpg" alt="${esc(t.t)} cover art"><div><h2>${esc(t.t)}</h2>${t.ft?`<p style="margin:0 0 6px;color:#cfe6ff">${esc(t.ft)}</p>`:''}<div class="meta"><div class="chips"><span>${t.bpm} bpm</span><span>${t.y}</span></div><button class="btn pp" id="pp">${audio.paused?"▶ Play preview":"❚❚ Pause"}</button></div></div></div>
  <div class="wave" id="wave">${wave(t)}<div class="head" id="head"></div></div>
  <div class="row"><span class="lbl">Listen on</span>${[['Spotify',LINKS.sp],['Apple Music',LINKS.am],['SoundCloud',LINKS.sc]].map(([n,u])=>`<a class="btn stream" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
- <div class="row"><span class="lbl">Buy it</span>${LINKS.bc?`<a class="btn" href="${LINKS.bc}/track/${t.slug}" target="_blank" rel="noopener">Buy the WAV on Bandcamp</a>${t.stems?`<a class="btn" href="${t.stems}" target="_blank" rel="noopener">Buy the stems</a>`:''}`:'<button class="btn buy">WAV download</button>'}</div>`;
+ <div class="row"><span class="lbl">Buy it</span>${LINKS.bc?`<a class="btn stream" href="${LINKS.bc}/track/${t.slug}" target="_blank" rel="noopener">Buy the WAV on Bandcamp</a>${t.stems?`<a class="btn stream" href="${t.stems}" target="_blank" rel="noopener">Buy the stems</a>`:''}`:'<button class="btn buy">WAV download</button>'}</div>`;
  $$('#info .buy').forEach(b=>b.addEventListener('click',()=>toast('WAV downloads are coming soon on Bandcamp')));
  $('#pp').onclick=togglePlay;
  $('#wave').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration){audio.currentTime=(e.clientX-r.left)/r.width*audio.duration;if(audio.paused)startPreview()}});
