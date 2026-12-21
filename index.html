@@ -244,34 +244,34 @@ button{font:inherit;color:inherit;cursor:pointer}
  <rect x="215" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
  <path d="M219 60 L245 100 L219 140 L245 180 L219 220 L245 260 L219 300 L245 340 L219 380 L245 420 L219 460 L245 500 L219 540 L245 580 L219 620 L245 660" fill="none" stroke="#8b88a0" stroke-width="4"/>
 
- <!-- right wing wall -->
- <path d="M1360 70 L1640 40 L1640 1040 L1360 1040Z" fill="#4a3f78" stroke-width="6"/>
- <path d="M1380 150 L1620 128 M1380 600 L1620 590" stroke="#3a3163" stroke-width="5" fill="none"/>
+ <!-- right rig pole (mirrors the left one) -->
+ <rect x="1351" y="40" width="34" height="640" fill="#45434f" stroke-width="6"/>
+ <path d="M1381 60 L1355 100 L1381 140 L1355 180 L1381 220 L1355 260 L1381 300 L1355 340 L1381 380 L1355 420 L1381 460 L1355 500 L1381 540 L1355 580 L1381 620 L1355 660" fill="none" stroke="#8b88a0" stroke-width="4"/>
 
  <!-- POSTER -->
  <g class="hot" id="poster" tabindex="0" role="link" aria-label="Gig poster: see upcoming shows" data-go="gigs">
-  <g transform="rotate(-4 1490 360)">
+  <g transform="translate(-122 -25) rotate(-3 1490 360)">
    <rect x="1405" y="225" width="170" height="250" fill="#272320" stroke-width="6"/>
    <text x="1432" y="455" transform="rotate(-90 1432 455)" font-family="Big Shoulders Display" font-weight="900" font-size="58" fill="#ff5a2e" stroke="none">DOMMY</text>
    <g fill="#ff5a2e" stroke="none" font-family="Big Shoulders Display" font-weight="900" font-size="30">
     <text x="1478" y="268">DATES</text><text x="1490" y="318">TO BE</text><text x="1478" y="368">ANNO-</text><text x="1490" y="418">UNCED</text>
    </g>
    <g stroke="#ff5a2e" stroke-width="2"><path d="M1475 278 H1565 M1475 328 H1565 M1475 378 H1565 M1475 428 H1565"/></g>
-   <rect x="1395" y="215" width="40" height="16" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(-30 1415 223)"/>
-   <rect x="1545" y="215" width="40" height="16" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(30 1565 223)"/>
+   <rect x="1472" y="205" width="36" height="44" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(4 1490 227)"/>
+   <rect x="1472" y="451" width="36" height="44" fill="#efe6d2" opacity=".85" stroke-width="2" transform="rotate(-5 1490 473)"/>
   </g>
  </g>
 
  <!-- speakers -->
  <g fill="#2b2b2f" stroke-width="6">
   <rect x="20" y="430" width="200" height="230" rx="10"/><rect x="20" y="660" width="200" height="330" rx="10"/>
-  <rect x="1385" y="630" width="200" height="380" rx="10"/>
+  <rect x="1380" y="430" width="200" height="230" rx="10"/><rect x="1380" y="660" width="200" height="330" rx="10"/>
  </g>
  <g fill="#151517" stroke-width="5">
   <circle cx="120" cy="545" r="70"/><circle cx="120" cy="760" r="60"/><circle cx="120" cy="905" r="60"/>
-  <circle cx="1485" cy="730" r="62"/><circle cx="1485" cy="905" r="78"/>
+  <circle cx="1480" cy="545" r="70"/><circle cx="1480" cy="760" r="60"/><circle cx="1480" cy="905" r="60"/>
  </g>
- <g fill="#3d3d44" stroke-width="4"><circle cx="120" cy="545" r="26"/><circle cx="120" cy="760" r="22"/><circle cx="120" cy="905" r="22"/><circle cx="1485" cy="730" r="22"/><circle cx="1485" cy="905" r="30"/></g>
+ <g fill="#3d3d44" stroke-width="4"><circle cx="120" cy="545" r="26"/><circle cx="120" cy="760" r="22"/><circle cx="120" cy="905" r="22"/><circle cx="1480" cy="545" r="26"/><circle cx="1480" cy="760" r="22"/><circle cx="1480" cy="905" r="22"/></g>
 
  <!-- booth -->
  <path d="M250 700 L1350 700 L1385 1040 L215 1040Z" fill="#1e1d22" stroke-width="6"/>
@@ -329,7 +329,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <!-- labels -->
  <g class="lab" data-for="decks"><path class="sh" d="M380 820 C360 770 400 740 440 705"/><path d="M380 820 C360 770 400 740 440 705"/><path class="sh" d="M418 712 L442 703 L436 728"/><path d="M418 712 L442 703 L436 728"/><text x="290" y="850">my music</text></g>
  <g class="lab" data-for="merch"><path class="sh" d="M700 225 C660 190 630 205 600 240"/><path d="M700 225 C660 190 630 205 600 240"/><path class="sh" d="M598 216 L598 242 L622 236"/><path d="M598 216 L598 242 L622 236"/><text x="705" y="238">merch</text></g>
- <g class="lab" data-for="poster"><path class="sh" d="M1290 180 C1340 160 1380 175 1405 215"/><path d="M1290 180 C1340 160 1380 175 1405 215"/><path class="sh" d="M1382 205 L1406 217 L1410 192"/><path d="M1382 205 L1406 217 L1410 192"/><text x="1100" y="195">upcoming gigs</text></g>
+ <g class="lab" data-for="poster" transform="translate(-90 -20)"><path class="sh" d="M1290 180 C1340 160 1380 175 1405 215"/><path d="M1290 180 C1340 160 1380 175 1405 215"/><path class="sh" d="M1382 205 L1406 217 L1410 192"/><path d="M1382 205 L1406 217 L1410 192"/><text x="1100" y="195">upcoming gigs</text></g>
  <g class="lab" data-for="phone"><path class="sh" d="M1190 790 C1260 790 1300 750 1310 705"/><path d="M1190 790 C1260 790 1300 750 1310 705"/><path class="sh" d="M1294 722 L1311 702 L1326 724"/><path d="M1294 722 L1311 702 L1326 724"/><text x="1180" y="805" text-anchor="end">say hi</text></g>
 </g>
 </svg>
