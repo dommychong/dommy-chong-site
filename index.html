@@ -507,8 +507,10 @@ $$('.joinbox').forEach((box,i)=>{
   if(!inp.checkValidity()||!inp.value.trim()){toast('That email doesn\'t look right');inp.focus();return}
   const b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
   try{
-   // no-cors: Brevo doesn't send CORS headers, so the reply can't be read; a network failure still throws
-   await fetch(BREVO,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
+   // same request Brevo's own form sends; it answers JSON {success, errors|message}
+   const r=await fetch(BREVO+'?isAjax=1',{method:'POST',body:new FormData(f)});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||j.success===false){b.disabled=false;b.textContent='Keep me posted';toast((j.errors&&Object.values(j.errors)[0])||j.message||'Sign-up failed, try again');return}
    f.innerHTML='<p style="margin:0;font-weight:600">Nearly there! Check your inbox and click the link to confirm.</p>';
   }catch(err){b.disabled=false;b.textContent='Keep me posted';toast('Couldn\'t reach the sign-up service, try again')}
  });
