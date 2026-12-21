@@ -132,6 +132,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .date a{color:#272320;background:#ff5a2e;border-radius:8px;padding:4px 10px;font-weight:700;font-size:18px;text-decoration:none}
 .foot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid #ff5a2e;padding-top:10px;font-weight:700;font-size:20px}
 
+@media(min-width:761px){/* poster fits one screen, like music and say hi */
+#p-gigs .bar{margin-bottom:min(18px,1.5vh)}
+#p-gigs .poster{margin-top:min(34px,3.5vh);padding-block:min(36px,3.2vh)}
+#p-gigs .poster .when{font-size:min(22px,2.8vh);margin-bottom:min(8px,.8vh)}
+#p-gigs .vert{font-size:min(96px,10vw,11vh)}
+#p-gigs .tba{font-size:min(96px,9vw,9.5vh);padding-top:min(14px,1.4vh)}
+#p-gigs .dates>.v{margin:min(14px,1.2vh) 0}
+#p-gigs .join{margin:min(10px,.8vh) 0}
+#p-gigs .foot{font-size:min(20px,2.6vh);padding-top:min(10px,1vh)}
+}
 /* contact */
 #p-contact{background:#8fa3ad}
 .phone{max-width:380px;margin:0 auto;background:#1b1b1e;padding:14px;border-radius:46px 50px 44px 48px;border:5px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.3)}
@@ -150,7 +160,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .join input[type=email]{flex:1 1 170px;min-height:44px;font:16px var(--hand);border:3px solid var(--ink);border-radius:12px 16px 10px 14px;padding:6px 12px;background:#fff;color:var(--ink)}
 .join .btn{background:var(--sun)}.join .btn:hover{background:#ffd54f}
 .join .small{opacity:.8}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}/* no off-screen offset: inside the rotated poster it made the page scroll */
 .poster .join{font-family:var(--hand);color:#ffb39e}.poster .join label{color:#ff5a2e}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
