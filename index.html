@@ -526,7 +526,10 @@ $$('.joinbox').forEach((box,i)=>{
  });
 });
 /* ================= CONTACT ================= */
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('dommychong1@gmail.com');toast('Email copied')}catch(e){toast('Copy blocked: the address is dommychong1@gmail.com')}};
+const copyMail=async()=>{try{await navigator.clipboard.writeText('dommychong1@gmail.com');toast('Email copied')}catch(e){toast('Copy blocked: the address is dommychong1@gmail.com')}};
+$('#copy').onclick=copyMail;
+// mailto does nothing on PCs with no mail app set up, so also copy the address
+$('.mail a').addEventListener('click',copyMail);
 const apps=[['Instagram','#e0569b','IG','https://www.instagram.com/dommychong__/'],['TikTok','#141414','TT','https://www.tiktok.com/@dommychong'],['Spotify','#1f9e52','Sp',LINKS.sp],['SoundCloud','#ff6a1a','SC',LINKS.sc],['Apple Music','#e0364f','AM',LINKS.am],['Bandcamp','#2fb3a6','BC',LINKS.bc]];
 $('#apps').innerHTML=apps.map(a=>`<a href="${a[3]}" target="_blank" rel="noopener"><i style="background:${a[1]}">${a[2]}</i>${a[0]}</a>`).join('');
 }
