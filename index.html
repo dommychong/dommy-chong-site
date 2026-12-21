@@ -77,11 +77,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .list .n{opacity:.6}
 .info{padding:16px;display:flex;flex-direction:column;gap:12px;color:#fff}
 .info .top{display:flex;gap:14px;align-items:center}
-.art{width:96px;height:96px;flex:none;border:3px solid var(--sun);border-radius:10px}
+.art{width:96px;height:96px;flex:none;border-radius:10px}
 .info h2{margin:0;color:var(--sun);font-size:clamp(24px,3vw,34px);line-height:1.05}
+.btn.stream{background:var(--sun)}.btn.stream:hover{background:#ffd54f}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
 .pp{margin-top:10px;background:#47d16b}.pp:hover{background:#7dff9c}
-.chips span{border:2px solid #6c7a92;border-radius:20px;padding:2px 10px;color:#cfe6ff}
+.chips span{border:2px solid var(--sun);border-radius:20px;padding:2px 10px;color:var(--sun)}
 .wave{position:relative;height:70px;flex:none;background:#111724;border-radius:8px;overflow:hidden}
 .wave svg{width:100%;height:100%;display:block}
 .head{position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 8px #fff}
@@ -497,7 +498,7 @@ function pick(i){
 function renderInfo(){const t=tracks[sel];
  $('#info').innerHTML=`<div class="top"><img class="art" src="covers/${t.slug}.jpg" alt="${esc(t.t)} cover art"><div><h2>${esc(t.t)}</h2>${t.ft?`<p style="margin:0 0 6px;color:#cfe6ff">${esc(t.ft)}</p>`:''}<div class="chips"><span>${t.bpm} bpm</span><span>${t.y}</span></div><button class="btn pp" id="pp">${audio.paused?"▶ Play preview":"❚❚ Pause"}</button></div></div>
  <div class="wave" id="wave">${wave(t)}<div class="head" id="head"></div></div>
- <div class="row"><span class="lbl">Listen on</span>${[['Spotify',LINKS.sp],['Apple Music',LINKS.am],['SoundCloud',LINKS.sc]].map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+ <div class="row"><span class="lbl">Listen on</span>${[['Spotify',LINKS.sp],['Apple Music',LINKS.am],['SoundCloud',LINKS.sc]].map(([n,u])=>`<a class="btn stream" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
  <div class="row"><span class="lbl">Buy it</span>${LINKS.bc?`<a class="btn" href="${LINKS.bc}/track/${t.slug}" target="_blank" rel="noopener">Buy the WAV on Bandcamp</a>${t.stems?`<a class="btn" href="${t.stems}" target="_blank" rel="noopener">Buy the stems</a>`:''}`:'<button class="btn buy">WAV download</button>'}</div>`;
  $$('#info .buy').forEach(b=>b.addEventListener('click',()=>toast('WAV downloads are coming soon on Bandcamp')));
  $('#pp').onclick=togglePlay;
